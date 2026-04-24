@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metas Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────── -->
+  <header>
+    <div class="logo">
+      <span class="logo-icon">🎯</span>
+      <span>Metas Tracker</span>
+    </div>
+    <button class="btn-primary" id="btn-open-modal">+ Nova Meta</button>
+  </header>
+
+  <!-- ── Layout ─────────────────────────────────────────────── -->
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="month-nav">
+        <button class="nav-btn" id="btn-prev">&#9664;</button>
+        <span class="month-label" id="month-label">—</span>
+        <button class="nav-btn" id="btn-next">&#9654;</button>
+      </div>
+      <div class="goals-list" id="goals-list">
+        <div class="empty-sidebar">Carregando...</div>
+      </div>
+    </aside>
+
+    <!-- Main panel -->
+    <main class="main-panel" id="main-panel">
+      <div class="empty-state">
+        <div class="empty-icon">📋</div>
+        <p>Selecione uma meta ou crie uma nova.</p>
+        <button class="btn-primary" onclick="openModal()">+ Nova Meta</button>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ── Modal: Nova Meta ───────────────────────────────────── -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title">Nova Meta</h2>
+        <button class="modal-close" id="btn-close-modal" aria-label="Fechar">&times;</button>
+      </div>
+
+      <form id="modal-form" novalidate>
+        <div class="form-group">
+          <label for="inp-name">Nome da meta <span class="required">*</span></label>
+          <input id="inp-name" type="text" placeholder="Ex: Estudar inglês" required />
+        </div>
+
+        <div class="form-group">
+          <label for="inp-desc">Descrição <span class="optional">(opcional)</span></label>
+          <input id="inp-desc" type="text" placeholder="Ex: Vocabulário e gramática" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inp-value">Quantidade diária <span class="required">*</span></label>
+            <input id="inp-value" type="number" min="0.5" step="0.5" placeholder="1" required />
+          </div>
+          <div class="form-group">
+            <label for="sel-unit">Unidade</label>
+            <select id="sel-unit">
+              <option value="h">Horas (h)</option>
+              <option value="min">Minutos (min)</option>
+              <option value="vez">Vezes (vez)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="sel-month">Mês</label>
+            <select id="sel-month"></select>
+          </div>
+          <div class="form-group">
+            <label for="inp-year">Ano</label>
+            <input id="inp-year" type="number" min="2024" max="2030" />
+          </div>
+        </div>
+
+        <p class="form-error" id="form-error"></p>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="btn-cancel">Cancelar</button>
+          <button type="submit" class="btn-primary">Adicionar Meta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Toast ──────────────────────────────────────────────── -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
